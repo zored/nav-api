@@ -1,0 +1,57 @@
+<idea-plugin>
+    <id>ru.payday.nav-api</id>
+    <name>Proto Navigation API</name>
+    <vendor email="support@payday.ru" url="https://payday.ru">Payday</vendor>
+
+    <description><![CDATA[
+    Provides navigation between Protocol Buffer definitions and their implementations in Go and PHP.
+    <ul>
+        <li>Navigate from .proto services/methods/messages/fields to Go server implementations</li>
+        <li>Navigate from .proto to Go and PHP client calls</li>
+        <li>Navigate back from implementations to .proto definitions</li>
+    </ul>
+    <br/>
+    Requires IntelliJ IDEA Ultimate 2024.3 or later.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.lang</depends>
+    <depends optional="true" config-file="protobuf-support.xml">com.intellij.protobuf</depends>
+    <depends optional="true" config-file="go-support.xml">org.jetbrains.plugins.go</depends>
+    <depends optional="true" config-file="php-support.xml">com.jetbrains.php</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Indexer for Proto files -->
+        <fileBasedIndex implementation="ru.payday.navapi.index.ProtoElementsIndex"/>
+
+        <!-- Indexer for Go server implementations -->
+        <fileBasedIndex implementation="ru.payday.navapi.index.GoServerImplementationsIndex"/>
+
+        <!-- Indexer for Go client calls -->
+        <fileBasedIndex implementation="ru.payday.navapi.index.GoClientCallsIndex"/>
+
+        <!-- Indexer for PHP client calls -->
+        <fileBasedIndex implementation="ru.payday.navapi.index.PhpClientCallsIndex"/>
+
+        <!-- Line marker provider for navigation hints in proto files -->
+        <codeInsight.lineMarkerProvider language="protobuf"
+                                        implementationClass="ru.payday.navapi.markers.ProtoLineMarkerProvider"/>
+
+        <!-- Line marker provider for navigation hints in Go files -->
+        <codeInsight.lineMarkerProvider language="go"
+                                        implementationClass="ru.payday.navapi.markers.GoLineMarkerProvider"/>
+
+        <!-- Line marker provider for navigation hints in PHP files -->
+        <codeInsight.lineMarkerProvider language="PHP"
+                                        implementationClass="ru.payday.navapi.markers.PhpLineMarkerProvider"/>
+
+        <!-- Goto declaration handler for Proto files -->
+        <gotoDeclarationHandler implementation="ru.payday.navapi.navigation.ProtoGotoDeclarationHandler"/>
+
+        <!-- Goto declaration handler for Go files -->
+        <gotoDeclarationHandler implementation="ru.payday.navapi.navigation.GoGotoDeclarationHandler"/>
+
+        <!-- Goto declaration handler for PHP files -->
+        <gotoDeclarationHandler implementation="ru.payday.navapi.navigation.PhpGotoDeclarationHandler"/>
+    </extensions>
+</idea-plugin>
